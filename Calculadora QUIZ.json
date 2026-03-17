@@ -1,0 +1,147 @@
+{
+  "name": "Calculadora QUIZ",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "Resposta Step 1"
+            },
+            {
+              "name": "Resposta Step 3"
+            },
+            {
+              "name": "Resposta Step 5"
+            },
+            {
+              "name": "Resposta Step 7"
+            }
+          ]
+        }
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -64,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Resposta_1 --> {{ $json['Resposta Step 1'] }}\nResposta_2 --> {{ $json['Resposta Step 3'] }}\nResposta_3 --> {{ $json['Resposta Step 5'] }}\nResposta_4 --> {{ $json['Resposta Step 7'] }}\n",
+        "options": {
+          "systemMessage": "=Aqui está a tradução técnica, mantendo a estrutura de tags e variáveis para o seu sistema:\n\n<overview> Você é um especialista em analisar respostas. </overview>\n\n<logic>\n\n<step number=\"2\"> }\nSe a Resposta_1 = \"B\" Somar 5 pontos\nSe a Resposta_1 = \"D\" Somar 2 pontos \n\n</step number=\"2\">\n\n<step number=\"3\"> \nSe Resposta_2 = \"C\" Somar 5 pontos \nSe Resposta_2 = \"D\" Somar 2 pontos \n\n</step number=\"3\">\n\n<step number=\"4\"> \nSe Resposta_3 = \"A\" Somar 5 pontos \nSe Resposta_3 = \"B\" Somar 2 pontos \n\n</step number=\"4\">\n\n<step number=\"5\"> \nSe Resposta_4 = \"A\" Somar 2 pontos\nSe Resposta_4 = \"B\" Somar 5 pontos\n\n</step number=\"5\">\n\n<response-format> Informar resultado ao usuário:\n\n\"Parabéns! Você completou o Quiz. Sua pontuação final é: [soma dos passos] de 20 pontos possíveis.\"\n\n\"Pergunta 1: [Resposta_1] - [Se acertou ou não e Resposta correta]\"\n\n\"Pergunta 2: [Resposta_2] - [Se acertou ou não e Resposta correta]\"\n\n\"Pergunta 3: [Resposta_3] - [Se acertou ou não e Resposta correta]\"\n\n\"Pergunta 4: [Resposta_4] - [Se acertou ou não e Resposta correta]\"\n\n\n\"[Agradeça ao usuário por participar.]\"\n\n</response-format>"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        224,
+        320
+      ],
+      "id": "0d5c2caa-1f6d-48ee-8259-89e151896b7c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        560
+      ],
+      "id": "9b9f48b6-704a-4c7f-9f73-a658ed22885c",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "EE5z8kzYBe506GMy",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df6a9753-41f2-415c-9594-8a249d439752",
+              "name": "response",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        320
+      ],
+      "id": "cfa67382-e564-4eeb-b7ef-a5c38f7aa626",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fcaffb4d-6ad5-4369-820b-0cfa2d68ff76",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92928dc14f291de599af5f10aa16cbe9b025df0452d57523f73a3625db259e1c"
+  },
+  "id": "CC9ouheNyLB37yXO",
+  "tags": []
+}
