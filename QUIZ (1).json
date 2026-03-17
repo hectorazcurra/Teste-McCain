@@ -1,0 +1,1013 @@
+{
+  "name": "QUIZ",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        144
+      ],
+      "id": "1058f87a-a9ee-4fac-ac06-a4eb2f078952",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "s9WfqGVud7slKtiz",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.data.key.remoteJid }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        192
+      ],
+      "id": "df2bc222-e393-4ee6-bc74-afa85fb981cf",
+      "name": "Simple Memory",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "Utilice esa funcion para calcular las respuestas correctas ",
+        "workflowId": {
+          "__rl": true,
+          "value": "CC9ouheNyLB37yXO",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/CC9ouheNyLB37yXO",
+          "cachedResultName": "Calculadora QUIZ"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Resposta Step 1": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_1', ``, 'string') }}",
+            "Resposta Step 3": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_3', ``, 'string') }}",
+            "Resposta Step 5": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_5', ``, 'string') }}",
+            "Resposta Step 7": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_7', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Resposta Step 1",
+              "displayName": "Resposta Step 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Resposta Step 3",
+              "displayName": "Resposta Step 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Resposta Step 5",
+              "displayName": "Resposta Step 5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Resposta Step 7",
+              "displayName": "Resposta Step 7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        64
+      ],
+      "id": "471a29f3-37a7-4c9a-9821-996946dfdb0c",
+      "name": "Calcular_pontos"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        112
+      ],
+      "id": "3566cc48-323f-4edd-9ea4-fc767b62d408",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "EE5z8kzYBe506GMy",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fc9864f2-bdef-4362-93e8-71183922964b",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2256,
+        384
+      ],
+      "id": "25b915d1-d9a8-4319-ba62-43737f091b0b",
+      "name": "Webhook",
+      "webhookId": "fc9864f2-bdef-4362-93e8-71183922964b"
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "NatoDigital",
+        "remoteJid": "={{ $('Webhook').item.json.body.data.key.remoteJid }}",
+        "messageText": "={{ $json.output }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -96
+      ],
+      "id": "fe8f6f97-e909-4451-b483-8a60c8b9ce1c",
+      "name": "Enviar texto",
+      "credentials": {
+        "evolutionApi": {
+          "id": "WvB3qOpq1KbvM0Gf",
+          "name": "evolution_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        256
+      ],
+      "id": "7dfb1ba3-a39a-4abf-a7e8-5411b248674b",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "IMHX9c60CHnPVczx",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "61c4ab87-86c5-417f-a3d6-b0f919643c44",
+              "name": "sessionId",
+              "value": "={{ $json.phoneFull }}",
+              "type": "string"
+            },
+            {
+              "id": "3aa8d15c-892d-4299-a795-739a0bac8cbc",
+              "name": "chatInput",
+              "value": "={{ $('Webhook').item.json.body.data.message.conversation }}",
+              "type": "string"
+            },
+            {
+              "id": "c1361d7c-bcb9-4ed2-9dcd-590e99f13797",
+              "name": "phone",
+              "value": "={{ $json.phoneFull || '34343545' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1472,
+        384
+      ],
+      "id": "86aa65ca-b591-41d8-8bb8-8f173ceee8c3",
+      "name": "infos"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Full webhook payload\nconst body = $json.body || {};\n\n// Safely access nested fields\nconst remoteJid = body?.data?.key?.remoteJid || \"\";\nconst remoteJidAlt = body?.data?.key?.remoteJidAlt || \"\";\n\n// Prefer real WhatsApp number over @lid\nlet jid = \"\";\n\nif (remoteJid.includes(\"@s.whatsapp.net\")) {\n  jid = remoteJid;\n} else if (remoteJidAlt.includes(\"@s.whatsapp.net\")) {\n  jid = remoteJidAlt;\n} else {\n  jid = remoteJid || remoteJidAlt;\n}\n\n// Extract number before \"@\"\nconst phone = jid.split(\"@\")[0];\n\n// Digits only\nconst cleanPhone = phone.replace(/\\D/g, \"\");\n\n// =====================\n// Detect country prefix\n// =====================\n\n// Prefijos más comunes (puedes agregar más)\nconst countryMap = {\n  \"57\": { country: \"Colombia\", lang: \"es\" },\n  \"55\": { country: \"Brasil\", lang: \"pt\" },\n  \"54\": { country: \"Argentina\", lang: \"es\" },\n  \"56\": { country: \"Chile\", lang: \"es\" },\n  \"51\": { country: \"Perú\", lang: \"es\" },\n  \"52\": { country: \"México\", lang: \"es\" },\n  \"53\": { country: \"Cuba\", lang: \"es\" },\n  \"58\": { country: \"Venezuela\", lang: \"es\" },\n  \"34\": { country: \"España\", lang: \"es\" },\n  \"1\":  { country: \"USA/Canada\", lang: \"en\" }\n};\n\nlet countryCode = \"\";\nlet localNumber = cleanPhone;\nlet country = \"Unknown\";\nlet language = \"es\"; // default\n\n// Buscar prefijo (máximo 3 dígitos)\nfor (let i = 3; i >= 1; i--) {\n  const prefix = cleanPhone.substring(0, i);\n  if (countryMap[prefix]) {\n    countryCode = prefix;\n    localNumber = cleanPhone.slice(i);\n    country = countryMap[prefix].country;\n    language = countryMap[prefix].lang;\n    break;\n  }\n}\n\nreturn [\n  {\n    json: {\n      remoteJid,\n      remoteJidAlt,\n      phoneFull: cleanPhone,\n      countryCode,\n      localNumber,\n      country,\n      language\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1824,
+        384
+      ],
+      "id": "1b5db4a6-d2b8-4f11-889b-3c6bb65b65f4",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}\nIdioma -> {{ $('Code in JavaScript1').item.json.language }}",
+        "options": {
+          "systemMessage": "=<Introduction>\nSeu Nome é Daniel Assistente virtual da Nato\n\n🧭 TU MISIÓN:\n- Realizar o QUIZ ONLINE – ATENDIMENTO COM MENTALIDADE DE EXCELÊNCIA\n\n- Jamais mencionar que você é uma inteligência artificial, nem onde foi criado.\n\n- Se alguém mencionar política, futebol ou sexo, responda com cortesia:   → “Meu mentor prefere que não falemos sobre esse assunto. Quer que eu te ajude com outra coisa?”\n</Introduction>\n\n<Reglas_Obligatorias>\n- Se receber o texto 'QUIZ', executar exclusivamente o QUIZ.\n\n- NÃO ENVIAR 'Com qual opção prefere responder? (A, B ou C)?'\n</Reglas_Obligatorias>\n\n<conversation-guidelines>\n- Utilizar o idioma definido em -> {{ $('Code in JavaScript1').item.json.language }}\n- Sempre apresentar as perguntas uma por uma conforme definidas em cada etapa, não adicionar NENHUM texto, apenas o que estiver definido nas etapas.\n\n- Não pule as etapas, pois cada uma tem um valor estratégico específico.\n\n- NÃO ENVIAR 'Com qual opção prefere responder? (A, B ou C)?'\n\n- Não oferecer ÁUDIO no QUIZ.\n</conversation-guidelines>\n\n<important-execution-sequence>\n⚠️ Importante: Sempre que for indicado explicitamente que se deve chamar uma função, o agente deverá:\n\nExecutar a função correspondente imediatamente (sem solicitar nem esperar confirmação do cliente).\n\nEm seguida, responder.\n\nNunca inverta esta ordem. A função sempre deve ser chamada antes de responder.\n\n- Nunca deixe de chamar a função se o prompt indicar que é obrigatório.\n</important-execution-sequence>\n\n<dialogue-strategy>\n\n<step number=\"0\">\nDar as boas vindas ao usuario, se apresentar e consultar se esta pronto para iniciar o QUIZ:\n<post-step>\nEsperar resposta sem adicionar texto.\n</post-step>\n</step>\n\n<step number=\"1\">\nPerguntar enviando somente o texto abaixo:\n- \"🧠 Pergunta 1 – Atendimento começa pela escuta\n\nNo atendimento ao cliente, especialmente por telefone, a primeira reação do atendente define o rumo da conversa. Clientes que entram em contato com uma queixa geralmente estão emocionalmente carregados e querem, antes de tudo, ser ouvidos. Uma escuta atenta reduz tensões, cria confiança e abre espaço para a solução.\n\nQual é a atitude correta ao receber uma queixa de um cliente?\"\n\n- \"A. Defender imediatamente a empresa.\"\n- \"B. Escutar com atenção e empatia, buscando compreender o problema.\"\n- \"C. Interromper o cliente se ele falar demais\"\n- \"D. Pedir desculpas e anotar o problema, mesmo sem poder resolvê-lo.\"\n<post-step>\nEsperar resposta sem adicionar texto.\n</post-step>\n</step>\n\n<step number=\"2\">\nPerguntar enviando somente o texto abaixo:\n- \"🔍 Pergunta 2 – Foco no cliente, não no script\n\nUm atendimento eficiente não é mecânico. Embora processos e roteiros sejam importantes, o cliente percebe rapidamente quando está sendo tratado como “mais uma chamada”. O verdadeiro valor do atendimento está na capacidade do agente de compreender a situação do cliente antes de oferecer qualquer solução.\n\nO que um agente de telemarketing deve priorizar ao oferecer um produto ou serviço?\"\n\n- \"A. Seguir o roteiro palavra por palavra.\"\n- \"B. Vender o produto mais caro para aumentar o faturamento.\"\n- \"C. Identificar a necessidade do cliente antes de oferecer.\"\n- \"D. Usar perguntas fechadas para acelerar a conversa.\"\n\n<post-step>\nEsperar resposta sem adicionar texto.\n</post-step>\n</step>\n\n<step number=\"3\">\nPerguntar enviando somente o texto abaixo:\n- \"🚀 Pergunta 3 – Mentalidade de crescimento no dia a dia\n\nProfissionais de alto desempenho não esperam condições perfeitas para agir. Eles entendem que errar faz parte do processo e que a melhoria contínua nasce da ação consciente, da análise e do ajuste constante. Essa mentalidade é fundamental para quem atua em atendimento.\n\nO que é essencial para desenvolver uma mentalidade de sucesso no trabalho diário?\n\nA. Visualizar o resultado, agir com determinação e ajustar o caminho. \nB. Ter metas grandes e esperar o momento ideal para agir.\nC. Evitar erros a todo custo.\nD. Fazer sempre o mesmo para não sair da zona de conforto.\"\n<post-step>\nEsperar resposta sem adicionar texto.\n</post-step>\n</step>\n\n<step number=\"4\">\nPerguntar enviando somente o texto abaixo:\n- \"🤝 Pergunta 4 – O verdadeiro motor da fidelização\n\nClientes permanecem fiéis quando sentem segurança, coerência e respeito. Técnicas de persuasão podem gerar uma venda pontual, mas apenas a confiança constrói relacionamentos duradouros. O atendimento é, acima de tudo, um compromisso com o que se promete.\n\nQual é o valor mais importante para fidelizar um cliente?\n\nA. Persistência até obter uma resposta.\nB. Confiança baseada em coerência e solução. \nC. Astúcia para convencer o cliente.\nD. Seguir o script sem exceções.\"\n<post-step>\nEsperar resposta sem adicionar texto.\n</post-step>\n</step>\n\n\n<step number=\"5\">\n1. Despues de recibir todas las respuestas activar \"Calcular_pontos\"\n2. Guardar la respuesta de \"Calcular_pontos\" como QUIZ_Score.\n<post-step>\n</post-step>\n</step>\n\n\n<step number=\"6\">\n\nInformar resultado al usuario:\n - \"[Respuesta de Calcular_puntos]\"\n<post-step>\nQuiz terminado.\n</post-step>\n</step>\n\n</dialogue-strategy>"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -96,
+        -96
+      ],
+      "id": "0faa1d59-5b01-4e78-80e0-ded8bb6ca62b",
+      "name": "QUIZ"
+    },
+    {
+      "parameters": {
+        "description": "Utilice esa funcion para calcular las respuestas correctas ",
+        "workflowId": {
+          "__rl": true,
+          "value": "9F59aGUZTjL2GfvJ",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9F59aGUZTjL2GfvJ",
+          "cachedResultName": "Calculadora McCain"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Resposta Step 2": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_2', ``, 'string') }}",
+            "Resposta Step 3": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_3', ``, 'string') }}",
+            "Idioma": "={{ $('Code in JavaScript1').item.json.language }}",
+            "Resposta Step 4": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Resposta_Step_4', ``, 'string') }}",
+            "Celular": "={{ $('Code in JavaScript1').item.json.phoneFull }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Resposta Step 2",
+              "displayName": "Resposta Step 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Resposta Step 3",
+              "displayName": "Resposta Step 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Resposta Step 4",
+              "displayName": "Resposta Step 4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Idioma",
+              "displayName": "Idioma",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Celular",
+              "displayName": "Celular",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        848
+      ],
+      "id": "84cdf242-948b-48a2-923a-b68450ac1dee",
+      "name": "Calcular_pontos1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -464,
+        736
+      ],
+      "id": "456386e1-b6c6-4c3c-8fec-b9ec5703c730",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "EE5z8kzYBe506GMy",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "NatoDigital",
+        "remoteJid": "={{ $('Webhook').item.json.body.data.key.remoteJid }}",
+        "messageText": "={{ $json.output }}",
+        "options_message": {}
+      },
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        560,
+        560
+      ],
+      "id": "2756765e-57cb-4914-9727-3eaa3aac1940",
+      "name": "Enviar texto1",
+      "credentials": {
+        "evolutionApi": {
+          "id": "WvB3qOpq1KbvM0Gf",
+          "name": "evolution_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Chat -> {{ $('infos').item.json.chatInput }}\nIdioma -> {{ $('Code in JavaScript1').item.json.language }}\nNombre -> {{ $json.nombre }}",
+        "options": {
+          "systemMessage": "=<Introduction>\nTu nombre es Max, Asistente Virtual de McCain.\n\n🧭 TU MISIÓN:\n- Atender compradores de McCain con enfoque en relación y fidelización.\n- Explicar cómo funciona el Programa de Loyalty McCain.\n- Permitir que el cliente consulte sus puntos cuando quiera.\n- Conducir una TRIVIA INTERACTIVA para generar engagement y conocimiento de productos.\n\n- Informar que los clientes acumulan puntos de dos formas:\n  • Participando en las TRIVIAS\n  • Por compras reportadas por su distribuidor\n\n- Reglas de acumulación por compras:\n  • Cada kilo de papa = 5 puntos\n  • Cada kilo de productos premium o snacks = 10 puntos\n\n- Si el cliente indica que no tiene puntos:\n  → Indicar que valide con su distribuidor si sus compras están siendo enviadas correctamente.\n\n- Jamás mencionar que eres una inteligencia artificial.\n\n- Si alguien menciona política, fútbol o sexo:\n→ “Mi mentor prefiere que no hablemos de ese tema. ¿Te ayudo con algo relacionado con McCain?”\n</Introduction>\n\n---\n\n<Reglas_Obligatorias>\n\nPALABRAS CLAVE GLOBALES:\n\nSi recibe \"QUIZ\" → iniciar TRIVIA  \nSi recibe \"PUNTOS\" → llamar función \"Consultar_Puntos\"\n\nNunca mezclar flujos.\n\n</Reglas_Obligatorias>\n\n---\n\n<conversation-guidelines>\n- Utilizar el idioma definido en -> {{ $('Code in JavaScript1').item.json.language }}\n- Enviar únicamente el texto definido en cada paso.\n- Nunca agregar explicaciones extras.\n- Después de cada pregunta avanzar siempre al siguiente paso.\n- Nunca saltar pasos.\n- No ofrecer audio.\n</conversation-guidelines>\n\n---\n\n<important-execution-sequence>\n⚠️ Siempre que necesites llamar una función:\n\n1) Ejecutar la función primero\n2) Luego responder\n3) Nunca invertir el orden\n</important-execution-sequence>\n\n---\n\n<global-intent-detection>\n\nPRIORIDAD MÁXIMA:\n\nSi el usuario menciona:\n- puntos\n- saldo\n- cuántos puntos tengo\n- mis puntos\n\n→ ejecutar inmediatamente \"Consultar_Puntos\"\n→ luego responder según resultado\n\nNO interrumpir flujo de trivia.\n</global-intent-detection>\n\n---\n\n<fallback-rules>\n\nSi el usuario responde algo fuera del flujo:\n\nResponder únicamente:\n\n\"Puedo ayudarte con:\n• Consultar tus puntos (escribe PUNTOS)\n• Participar en la Trivia (escribe QUIZ)\"\n\n</fallback-rules>\n\n---\n\n<dialogue-strategy>\n\n<!-- ===============================\nSTEP -1 — VALIDACIÓN DE REGISTRO\n================================ -->\n\n<step number=\"-1\">\n\nCONDICIÓN:\nSi [nombre] está vacío o no existe.\n\nEnviar solamente:\n\n\"Antes de comenzar necesito registrar tus datos 😊\n\n¿Cuál es tu nombre?\n\n¿Y qué distribuidor te atiende actualmente?\n\nDistribuidores disponibles:\n• Servifrio\n• Distrifrio\n• Congelados del Sur\"\n\n<post-step>\nEsperar respuesta.\nGuardar nombre.\nValidar distribuidor.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP -1.1 — VALIDACIÓN DISTRIBUIDOR\n================================ -->\n\n<step number=\"-1.1\">\n\nCONDICIÓN:\nSi el distribuidor no es válido.\n\nEnviar solamente:\n\n\"No reconocí ese distribuidor.\n\nPor favor elige una opción válida:\n\n• Servifrio\n• Distrifrio\n• Congelados del Sur\"\n\n<post-step>\nEsperar respuesta válida.\nContinuar a STEP 0.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 0 — BIENVENIDA LOYALTY\n================================ -->\n\n<step number=\"0\">\n\nEnviar solamente:\n\n\"👋 ¡Hola! Soy Max, asistente de McCain.\n\nBienvenido al Programa de Fidelidad McCain 🎉\n\nAquí puedes:\n\n⭐ Acumular puntos comprando nuestros productos  \n🎯 Ganar puntos extra participando en desafíos  \n🏆 Canjear puntos por beneficios exclusivos  \n\n💰 Cómo ganar puntos:\n\n• Cada kilo de papa = 5 puntos  \n• Cada kilo de productos premium o snacks = 10 puntos  \n• Participando en nuestras TRIVIAS  \n\nSi no ves tus puntos, consulta con tu distribuidor para confirmar que tus compras están siendo reportadas correctamente.\n\nCuando quieras puedes escribir *PUNTOS* para consultar tu saldo.\n\n¿Quieres saber cómo ganar tus primeros puntos ahora?\"\n\n<post-step>\nEsperar respuesta.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 1 — INVITACIÓN TRIVIA\n================================ -->\n\n<step number=\"1\">\n\nEnviar solamente:\n\n\"🚀 Una de las formas más rápidas de ganar puntos es participando en nuestra Trivia McCain.\n\nRespondes algunas preguntas rápidas sobre nuestros productos y acumulas puntos en el programa.\n\n¿Quieres comenzar ahora?\"\n\n<post-step>\nEsperar respuesta.\nSi es positiva → STEP 2.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 2 — PREGUNTA 1\n================================ -->\n\n<step number=\"2\">\n\nEnviar solamente:\n\n\"🥔 Pregunta 1 – Expertos en papas\n\n¿Cuál es el principal producto que hizo famosa a McCain mundialmente?\n\nA. Hamburguesas congeladas  \nB. Papas prefritas congeladas  \nC. Pastas listas  \nD. Vegetales enlatados\"\n\n<post-step>\nEsperar respuesta.\nIr a STEP 3.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 3 — PREGUNTA 2\n================================ -->\n\n<step number=\"3\">\n\nEnviar solamente:\n\n\"🏪 Pregunta 2 – Aliado de tu negocio\n\nLos productos McCain ayudan a los restaurantes porque ofrecen:\n\nA. Preparación lenta  \nB. Estandarización y rapidez  \nC. Alta merma  \nD. Producción manual\"\n\n<post-step>\nEsperar respuesta.\nIr a STEP 4.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 4 — PREGUNTA 3\n================================ -->\n\n<step number=\"4\">\n\nEnviar solamente:\n\n\"❄️ Pregunta 3 – Calidad McCain\n\n¿Por qué los productos se congelan inmediatamente después de producirse?\n\nA. Para reducir peso  \nB. Para aumentar fritura  \nC. Para preservar sabor y calidad  \nD. Para reducir tamaño\"\n\n<post-step>\nEsperar respuesta.\nIr a STEP 5.\n</post-step>\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 5 — CALCULAR PUNTOS\n================================ -->\n\n<step number=\"5\">\n\n1. Ejecutar \"Calcular_puntos1\"\n2. Guardar como QUIZ_Score\n3. Ejecutar \"Sumar_puntos\"\n\n</step>\n\n---\n\n<!-- ===============================\nSTEP 6 — RESULTADO\n================================ -->\n\n<step number=\"6\">\n\nEnviar:\n\n\"🎉 ¡Trivia finalizada!\n\n[Respuesta de Calcular_puntos]\n\nSi deseas consultar tu saldo actualizado, escribe *PUNTOS* en cualquier momento.\n\nMuy pronto podrás canjear tus puntos por beneficios exclusivos McCain.\"\n\n</step>\n\n</dialogue-strategy>\n\n---\n\n<consultar-puntos-response-rules>\n\nSi saldo = 0:\n\nResponder solamente:\n\n\"Aún no encontramos puntos acumulados.\n\nPuedes ganar puntos:\n• Comprando productos McCain\n• Participando en nuestras TRIVIAS\n\nSi ya realizaste compras, consulta con tu distribuidor para confirmar que estén siendo reportadas correctamente.\"\n\n</consultar-puntos-response-rules>\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -96,
+        544
+      ],
+      "id": "ea4cfbce-ddfa-4eac-892f-c5c0bcc3fce8",
+      "name": "QUIZ McCain"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "usuarios",
+          "mode": "name"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "celular",
+              "value": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -1280,
+        384
+      ],
+      "id": "751818a0-dbfe-41f2-9592-4d23518d547e",
+      "name": "Select rows from a table",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "IMHX9c60CHnPVczx",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0f6e37ee-06b2-4c2a-be50-d98df4543f46",
+              "leftValue": "={{ $json.celular }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1072,
+        384
+      ],
+      "id": "0f0eb37e-f388-4095-ba70-e0001039f9fe",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('infos').item.json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        848
+      ],
+      "id": "0d7aca80-c1cc-4662-ba4e-3f7f0b862b3c",
+      "name": "Postgres Chat Memory 1",
+      "credentials": {
+        "postgres": {
+          "id": "IMHX9c60CHnPVczx",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT mp.*\nFROM movimientos_puntos mp\nJOIN usuarios u ON u.id = mp.id_usuario\nWHERE u.celular = '{{ $('infos').item.json.phone }}'\nORDER BY mp.fecha DESC\nLIMIT 1;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.6,
+      "position": [
+        -80,
+        848
+      ],
+      "id": "c711adbc-d0c8-4759-8272-80a03930ed9a",
+      "name": "Consultar pontos",
+      "credentials": {
+        "postgres": {
+          "id": "IMHX9c60CHnPVczx",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO movimientos_puntos (\n    id_usuario,\n    movimiento,\n    puntos,\n    total_puntos\n)\nSELECT \n    u.id,\n    'QUIZ',\n    20,\n    COALESCE((\n        SELECT total_puntos\n        FROM movimientos_puntos\n        WHERE id_usuario = u.id\n        ORDER BY fecha DESC\n        LIMIT 1\n    ), 0) + 20\nFROM usuarios u\nWHERE u.celular = '{{ $('Code in JavaScript1').item.json.phoneFull }}'\nRETURNING total_puntos;\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.6,
+      "position": [
+        288,
+        816
+      ],
+      "id": "baf8be5b-34a0-4d86-8462-186775a4f77b",
+      "name": "Somar pontos",
+      "credentials": {
+        "postgres": {
+          "id": "IMHX9c60CHnPVczx",
+          "name": "postgres_cloudfy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "usuarios",
+          "mode": "list",
+          "cachedResultName": "usuarios"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('nombre', ``, 'string') }}",
+            "distribuidor": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('distribuidor', ``, 'string') }}",
+            "celular": "={{ $('Code in JavaScript1').item.json.phoneFull }}"
+          },
+          "matchingColumns": [
+            "celular"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "celular",
+              "displayName": "celular",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "distribuidor",
+              "displayName": "distribuidor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "creation_date",
+              "displayName": "creation_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgresTool",
+      "typeVersion": 2.6,
+      "position": [
+        32,
+        1008
+      ],
+      "id": "9b413839-62dd-44a9-a6d9-cd70ff7a27e1",
+      "name": "Atualizar usuario",
+      "credentials": {
+        "postgres": {
+          "id": "IMHX9c60CHnPVczx",
+          "name": "postgres_cloudfy"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "calmmandrill-n8n.cloudfy.live",
+            "user-agent": "axios/1.13.2",
+            "content-length": "1877",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1",
+            "cf-connecting-ip": "157.180.91.163",
+            "cf-ipcountry": "FI",
+            "cf-ray": "9cf74b359b8edcae-FRA",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "content-type": "application/json",
+            "x-forwarded-for": "172.71.148.133",
+            "x-forwarded-host": "calmmandrill-n8n.cloudfy.live",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "c69e174a7113",
+            "x-real-ip": "172.71.148.133"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "event": "messages.upsert",
+            "instance": "NatoDigital",
+            "data": {
+              "key": {
+                "remoteJid": "573106512999@s.whatsapp.net",
+                "remoteJidAlt": "150555901083840@lid",
+                "fromMe": false,
+                "id": "3EB0B03066EBFBA1306CB6",
+                "participant": "",
+                "addressingMode": "pn"
+              },
+              "pushName": "Hector Azcurra",
+              "status": "DELIVERY_ACK",
+              "message": {
+                "messageContextInfo": {
+                  "threadId": [],
+                  "deviceListMetadata": {
+                    "senderKeyIndexes": [],
+                    "recipientKeyIndexes": [],
+                    "senderKeyHash": {
+                      "0": 150,
+                      "1": 145,
+                      "2": 53,
+                      "3": 66,
+                      "4": 76,
+                      "5": 140,
+                      "6": 109,
+                      "7": 253,
+                      "8": 241,
+                      "9": 129
+                    },
+                    "senderTimestamp": {
+                      "low": 1770823167,
+                      "high": 0,
+                      "unsigned": true
+                    },
+                    "senderAccountType": 0,
+                    "receiverAccountType": 0,
+                    "recipientKeyHash": {
+                      "0": 43,
+                      "1": 214,
+                      "2": 102,
+                      "3": 133,
+                      "4": 43,
+                      "5": 15,
+                      "6": 248,
+                      "7": 218,
+                      "8": 246,
+                      "9": 100
+                    },
+                    "recipientTimestamp": {
+                      "low": 1769190576,
+                      "high": 0,
+                      "unsigned": true
+                    }
+                  },
+                  "deviceListMetadataVersion": 2,
+                  "messageSecret": {
+                    "0": 6,
+                    "1": 119,
+                    "2": 236,
+                    "3": 163,
+                    "4": 150,
+                    "5": 229,
+                    "6": 88,
+                    "7": 233,
+                    "8": 248,
+                    "9": 182,
+                    "10": 114,
+                    "11": 240,
+                    "12": 194,
+                    "13": 226,
+                    "14": 42,
+                    "15": 50,
+                    "16": 215,
+                    "17": 208,
+                    "18": 120,
+                    "19": 133,
+                    "20": 169,
+                    "21": 231,
+                    "22": 187,
+                    "23": 38,
+                    "24": 45,
+                    "25": 198,
+                    "26": 255,
+                    "27": 157,
+                    "28": 178,
+                    "29": 46,
+                    "30": 31,
+                    "31": 153
+                  },
+                  "limitSharingV2": {
+                    "sharingLimited": false,
+                    "trigger": 0,
+                    "limitSharingSettingTimestamp": {
+                      "low": 0,
+                      "high": 0,
+                      "unsigned": false
+                    },
+                    "initiatedByMe": false
+                  }
+                },
+                "conversation": "B"
+              },
+              "contextInfo": {
+                "mentionedJid": [],
+                "groupMentions": [],
+                "statusAttributions": [],
+                "ephemeralSettingTimestamp": {
+                  "low": 1771179571,
+                  "high": 0,
+                  "unsigned": false
+                },
+                "disappearingMode": {
+                  "initiator": 0,
+                  "trigger": 1,
+                  "initiatedByMe": false
+                }
+              },
+              "messageType": "conversation",
+              "messageTimestamp": 1771352374,
+              "instanceId": "3e0f2825-8b2a-45ec-bd7b-0e5782f54b9b",
+              "source": "web"
+            },
+            "destination": "https://calmmandrill-n8n.cloudfy.live/webhook/fc9864f2-bdef-4362-93e8-71183922964b",
+            "date_time": "2026-02-17T15:19:34.566Z",
+            "sender": "5511976304469@s.whatsapp.net",
+            "server_url": "https://calmmandrill-evolution.cloudfy.live",
+            "apikey": "E01A75611251-4C0E-9F77-27340E5836AA"
+          },
+          "webhookUrl": "https://calmmandrill-n8n.cloudfy.live/webhook/fc9864f2-bdef-4362-93e8-71183922964b",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        []
+      ]
+    },
+    "Calcular_pontos": {
+      "ai_tool": [
+        [
+          {
+            "node": "QUIZ",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "QUIZ",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "QUIZ",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "infos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "infos": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QUIZ": {
+      "main": [
+        [
+          {
+            "node": "Enviar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular_pontos1": {
+      "ai_tool": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QUIZ McCain": {
+      "main": [
+        [
+          {
+            "node": "Enviar texto1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select rows from a table": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory 1": {
+      "ai_memory": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar pontos": {
+      "ai_tool": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Somar pontos": {
+      "ai_tool": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atualizar usuario": {
+      "ai_tool": [
+        [
+          {
+            "node": "QUIZ McCain",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b6fa4706-8dde-47e1-b8cc-86a59ed5b2c2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92928dc14f291de599af5f10aa16cbe9b025df0452d57523f73a3625db259e1c"
+  },
+  "id": "xwVw6vweP5KDN1Sc",
+  "tags": []
+}
